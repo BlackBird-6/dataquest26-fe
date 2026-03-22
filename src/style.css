@@ -205,10 +205,11 @@ body {
 /* ── Main grid ─────────────────────────────────────────────────────── */
 .main-grid {
   display: grid;
-  grid-template-columns: 280px 1fr 280px;
+  grid-template-columns: 1fr 2fr;
   gap: 12px;
   padding: 12px 24px;
-  min-height: calc(100vh - 240px);
+  height: calc(100vh - 170px);
+  min-height: 0;
 }
 .panel {
   background: var(--bg-card);
@@ -231,11 +232,12 @@ body {
 .panel--left {
   display: flex;
   flex-direction: column;
+  overflow: hidden;
 }
 .hour-table-wrapper {
   flex: 1;
   overflow-y: auto;
-  max-height: calc(100vh - 340px);
+  min-height: 0; /* important for flex child scroll */
 }
 .hour-table {
   width: 100%;
@@ -312,13 +314,7 @@ body {
   font-style: italic;
 }
 
-/* Right: Dashboard */
-.panel--right {
-  display: flex;
-  flex-direction: column;
-  overflow-y: auto;
-  max-height: calc(100vh - 200px);
-}
+/* Right panel removed — clinical view */
 .model-dashboard {
   padding: 0 12px 12px;
 }
@@ -521,8 +517,10 @@ body {
 
 /* ── Playback controls ─────────────────────────────────────────────── */
 .playback-section {
-  position: sticky;
+  position: fixed;
   bottom: 0;
+  left: 0;
+  right: 0;
   z-index: 100;
 }
 .playback-controls {
@@ -637,16 +635,15 @@ body {
 }
 
 /* ── Responsive ────────────────────────────────────────────────────── */
-@media (max-width: 1100px) {
+@media (max-width: 900px) {
   .main-grid {
     grid-template-columns: 1fr;
+    height: auto;
   }
-  .panel--left, .panel--right {
-    max-height: 320px;
-  }
-  .hour-table-wrapper {
-    max-height: 260px;
+  .panel--left {
+    max-height: 300px;
   }
   .topbar { flex-wrap: wrap; }
-  .topbar__scenarios { order: 3; width: 100%; }
+  .topbar__scenarios,
+  .scenario-selector { order: 3; width: 100%; }
 }

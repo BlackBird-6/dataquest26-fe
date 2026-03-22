@@ -10,7 +10,7 @@ import { drawRiskTimeline, drawSpecialistBars } from './charts.js';
 import { createVitalsStrip } from './components/VitalsStrip.js';
 import { createRescueWindowBanner } from './components/RescueWindowBanner.js';
 import { createHourTable } from './components/HourTable.js';
-import { createModelDashboard } from './components/ModelDashboard.js';
+// ModelDashboard removed — clinical view focuses on live monitoring
 import { createScenarioSelector } from './components/ScenarioSelector.js';
 import { createPlaybackControls } from './components/PlaybackControls.js';
 
@@ -22,7 +22,7 @@ const vitalsStrip = createVitalsStrip(document.getElementById('vitals-strip'));
 const rescueBanner = createRescueWindowBanner(document.getElementById('rescue-banner-container'));
 const hourTable = createHourTable(document.getElementById('hour-table-container'));
 const playbackControls = createPlaybackControls(document.getElementById('playback-controls'), sim);
-createModelDashboard(document.getElementById('model-dashboard-container'));
+// ModelDashboard removed from layout
 
 const riskCanvas = document.getElementById('risk-chart');
 const specCanvas = document.getElementById('specialist-chart');
