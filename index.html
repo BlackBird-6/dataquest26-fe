@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RescueWindow — Early Sepsis Deterioration Forecasting</title>
+  <meta name="description" content="RescueWindow: Multimodel early sepsis prediction demo with real-time patient trajectory simulation." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <!-- ── Top bar ── -->
+  <header class="topbar" id="topbar">
+    <div class="topbar__brand">
+      <span class="topbar__icon">✚</span>
+      <h1 class="topbar__title">RescueWindow</h1>
+      <span class="topbar__subtitle">Early Sepsis Deterioration Forecasting</span>
+    </div>
+    <div class="topbar__scenarios" id="scenario-selector"></div>
+  </header>
+
+  <!-- ── Vitals strip ── -->
+  <section class="vitals-section" id="vitals-strip"></section>
+
+  <!-- ── Main content ── -->
+  <main class="main-grid">
+    <!-- Left: Hour table -->
+    <aside class="panel panel--left" id="hour-table-panel">
+      <h2 class="panel__title">Hour-by-Hour Risk</h2>
+      <div id="hour-table-container"></div>
+    </aside>
+
+    <!-- Center: Patient monitor -->
+    <section class="panel panel--center">
+      <div id="rescue-banner-container"></div>
+      <div class="chart-container">
+        <h2 class="panel__title">Risk Timeline</h2>
+        <canvas id="risk-chart" class="risk-chart"></canvas>
+      </div>
+      <div class="specialist-container">
+        <h2 class="panel__title">Current Hour — Specialist Scores</h2>
+        <canvas id="specialist-chart" class="specialist-chart"></canvas>
+      </div>
+      <div class="scenario-description" id="scenario-description"></div>
+    </section>
+
+    <!-- Right: Model dashboard -->
+    <aside class="panel panel--right" id="model-dashboard-panel">
+      <h2 class="panel__title">Model Performance</h2>
+      <div id="model-dashboard-container"></div>
+    </aside>
+  </main>
+
+  <!-- ── Playback controls ── -->
+  <footer class="playback-section" id="playback-controls"></footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
